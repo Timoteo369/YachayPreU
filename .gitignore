@@ -50,3 +50,6 @@ app.*.map.json
 # Originales académicos locales hasta confirmar permisos de redistribución
 /docs/academico/Consigna_Trabajo_Integrador_DSII_2026-II.pdf
 /docs/academico/Propuesta_Tecnica_E2_YachayPreU.docx
+
+# Localizaciones generadas por Flutter a partir de los ARB
+/lib/l10n/generado/

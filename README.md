@@ -6,13 +6,24 @@ Trabajo Integrador de Desarrollo de Software II · 2026-II. La [consigna académ
 
 ## Estado actual
 
-El repositorio contiene la plantilla Flutter con un contador y una prueba de widget. El identificador Android provisional es `pe.edu.unsaac.yachay_preu`. La configuración release todavía utiliza la firma de depuración.
+La primera fase de **HU-01** ofrece cuatro vistas Flutter con navegación y validación local. Usa datos de prueba. Al enviar un formulario válido, la interfaz informa que falta Firebase Authentication. No se crean cuentas ni sesiones, no se envían correos y no se guarda el consentimiento. Los textos legales definitivos y la autorización por roles siguen pendientes.
 
-El equipo reportó un análisis inicial sin observaciones, una prueba aprobada y el lanzamiento del APK debug en Pixel_4, emulador Android API 35. La ejecución en un teléfono físico queda pendiente. El alcance declarado de E2 comprende 18 requisitos funcionales, 15 no funcionales y ocho historias. El [plan de trabajo](PLAN_TRABAJO.md#matriz-de-trazabilidad) recoge los 43 criterios de aceptación de la [propuesta E2](PLAN_TRABAJO.md#acceso-a-los-originales-académicos) y sus pruebas previstas. Las pantallas del producto están pendientes de implementación.
+| Nombre de ruta | Ruta | Comportamiento disponible |
+| --- | --- | --- |
+| `bienvenida` | `/` | Comenzar abre el acceso. |
+| `login` | `/login` | Valida correo y contraseña. Permite mostrar la clave, abrir registro o recuperar el acceso. |
+| `registro` | `/login/registro` | Comprueba alias, correo, clave de ocho caracteres como mínimo, confirmación y aceptación local. |
+| `recuperar` | `/login/recuperar` | Valida el formato del correo sin consultar la existencia de una cuenta. |
+
+Volver desde registro o recuperación conserva las entradas del formulario de inicio de sesión. El botón Atrás desde inicio de sesión regresa a la bienvenida.
+
+El identificador Android provisional es `pe.edu.unsaac.yachay_preu`. La configuración release todavía utiliza la firma de depuración.
+
+El equipo reportó un análisis inicial sin observaciones, una prueba aprobada y el lanzamiento del APK debug en Pixel_4, emulador Android API 35. La ejecución en un teléfono físico queda pendiente. El alcance declarado de E2 comprende 18 requisitos funcionales, 15 no funcionales y ocho historias. El [plan de trabajo](PLAN_TRABAJO.md#matriz-de-trazabilidad) recoge los 43 criterios de aceptación de la [propuesta E2](PLAN_TRABAJO.md#acceso-a-los-originales-académicos) y sus pruebas previstas. El lanzamiento informado corresponde a la plantilla anterior. Falta validar esta versión en Android.
 
 ## Diseño disponible
 
-El [índice](docs/diseno/mockups/indice.json) y la [guía de mockups](docs/diseno/mockups/README.md) documentan 24 PNG. Se conservaron 18, se actualizaron bienvenida, perfil y tutor IA y se añadieron [Premium](docs/diseno/mockups/premium.png), [consumo IA](docs/diseno/mockups/consumo_ia.png) y [suscripción](docs/diseno/mockups/suscripcion.png). El plan agrupa las referencias por flujo. Se utilizarán para construir componentes Flutter funcionales, adaptables e interactivos. Quedan pendientes las capturas de la aplicación ejecutándose, los créditos de autoría y las atribuciones de terceros con sus licencias.
+El [índice](docs/diseno/mockups/indice.json) y la [guía de mockups](docs/diseno/mockups/README.md) documentan 24 PNG. Se conservaron 18, se actualizaron bienvenida, perfil y tutor IA y se añadieron [Premium](docs/diseno/mockups/premium.png), [consumo IA](docs/diseno/mockups/consumo_ia.png) y [suscripción](docs/diseno/mockups/suscripcion.png). El plan agrupa las referencias por flujo. Las primeras cuatro vistas usan componentes Flutter y dibujo nativo. Las imágenes de referencia permanecen fuera de los recursos empaquetados. Quedan pendientes las capturas de la aplicación ejecutándose, los créditos de autoría y las atribuciones de terceros con sus licencias.
 
 ## Alcance previsto del MVP
 
@@ -20,9 +31,17 @@ El estudiante podrá gestionar su sesión, buscar cursos y temas, consultar mate
 
 El diseño contempla accesibilidad, manejo de errores, almacenamiento local y sincronización tras recuperar la conexión. Las consultas al tutor requerirán conexión.
 
-## Arquitectura prevista
+## Arquitectura e idiomas
 
-Cada funcionalidad agrupará presentación con Flutter, Material Design 3 y Riverpod, dominio con reglas y contratos, y datos con repositorios locales y remotos. Firebase Authentication gestionará la identidad. Cloud Firestore y Firebase Storage alojarán registros y archivos. SQLite y archivos locales permitirán estudiar sin conexión. La sincronización utilizará identificadores únicos, control de conflictos y prevención de duplicados.
+- `lib/main.dart` inicia el ámbito de Riverpod. `lib/app/` contiene la configuración Material 3, el tema, los nombres de ruta y el router de go_router.
+- `lib/features/acceso/presentacion/` contiene bienvenida, el formulario compartido y sus campos. Riverpod gestiona el ciclo de vida del router y la visibilidad independiente de las contraseñas. Los controladores de texto permanecen en los formularios.
+- `lib/features/acceso/dominio/` valida entradas con Dart puro. `datos/l10n/` contiene los catálogos ARB de acceso. El repositorio remoto de identidad queda pendiente hasta integrar Firebase.
+
+El único idioma habilitado es español. Los dispositivos en quechua (`qu`) u otros idiomas reciben español, incluidos los controles Material. Para actualizar los textos, edita `app_es.arb` y ejecuta `flutter gen-l10n`. Consulta `lib/l10n/generado/traducciones_pendientes.json` y completa `app_qu.arb` con traducciones validadas por hablantes. Antes de habilitar `qu` en `lib/app/aplicacion.dart`, verifica el soporte de los delegados del SDK y proporciona respaldo en español para los controles sin traducción. Flutter genera los archivos locales mediante `l10n.yaml` durante `flutter pub get`.
+
+### Servicios previstos
+
+Firebase Authentication gestionará la identidad. Cloud Firestore y Firebase Storage alojarán registros y archivos. SQLite y archivos locales permitirán estudiar sin conexión. La sincronización utilizará identificadores únicos, control de conflictos y prevención de duplicados.
 
 Cloud Functions mediará las consultas de IA y controlará permisos, consumo y cuotas desde el servidor.
 
@@ -30,7 +49,7 @@ Cloud Functions mediará las consultas de IA y controlará permisos, consumo y c
 
 El entorno inicial reportado usa Arch Linux, Flutter 3.50.1 y Dart 3.14.0. El proyecto declara Dart `^3.14.0`. Prepara Git, Flutter con Dart, Android SDK con ADB, un JDK compatible con Java 17 y un emulador o teléfono con depuración USB autorizada.
 
-Para una copia nueva de la rama de integración, ejecuta lo siguiente y corrige las incidencias de Android que indique Flutter.
+Para reproducir esta fase durante la revisión, usa la copia local en `feature/arquitectura-base` desde `flutter pub get`. Para una copia nueva de la rama de integración, ejecuta lo siguiente y corrige las incidencias de Android que indique Flutter.
 
 ```bash
 git clone --branch develop https://github.com/Timoteo369/YachayPreU.git
@@ -58,7 +77,7 @@ flutter analyze
 flutter test
 ```
 
-La prueba actual cubre el contador de ejemplo. Para E4 se requieren al menos diez pruebas unitarias o de widget y una de integración.
+La suite de acceso incluye 3 pruebas unitarias y 9 de widgets. Cubre validación, navegación y retorno, mensajes de backend pendiente, visibilidad de claves, respaldo al español, etiquetas y controles táctiles, teclado simulado y texto al 200 % en 320 × 480. Para E4 se requieren al menos diez pruebas unitarias o de widget y una de integración.
 
 ## Hoja de ruta
 
