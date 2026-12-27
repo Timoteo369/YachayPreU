@@ -69,6 +69,14 @@ El equipo resolvió los cuatro puntos abiertos en el cotejo anterior. El [plan](
 - **Comprobación local posterior.** Se formateó el Dart modificado. `flutter analyze` terminó sin observaciones y `flutter test` aprobó las 12 pruebas.
 - **Siguiente comprobación.** Volver a abrir las cuatro vistas en Pixel_4 y comprobar el contraste de la barra al avanzar y regresar. Siguen pendientes HU-01, Firebase Authentication, las pruebas en Android físico y la traducción y validación del quechua.
 
+## 2026-12-27 · HU-01 · feature/firebase-auth · Integración de desarrollo
+
+- Se revisaron el plan, la consigna, E2, los diseños de acceso, inicio, perfil y administración y los cambios locales de FlutterFire. Se mantuvo la configuración Android existente y se excluyeron de Git los dos archivos locales de cliente. Se conservan las exclusiones de originales académicos.
+- Se conectaron los formularios a Firebase Auth. La sesión observada por Riverpod exige un perfil confirmado en `users/{uid}`. La recuperación de registro parcial usa una transacción de creación exclusiva de estudiante. Se añadieron las rutas de espera, inicio, perfil y administración, la salida y el aviso provisional. Ver [configuración y reproducción](README.md#configuración-de-desarrollo-para-hu-01).
+- Verificación propia. Se formatearon 11 archivos Dart. Se corrigieron cinco observaciones de llaves y el análisis final terminó limpio. Se ajustó el selector de la prueba del perfil incompleto. La ejecución secuencial de `flutter test --no-pub --concurrency=1 -r expanded` aprobó 23 pruebas con repositorios de prueba y validadores locales.
+- El Firebase CLI rechazó Java 17. Se usó el JBR 25 de Android Studio solo para el proceso del emulador Firestore local con `demo-yachaypreu`. Pasaron cinco pruebas de reglas y se apagó el emulador. No se inició Android ni Gradle. No se desplegaron reglas ni se verificaron cuentas reales.
+- HU-01/CA-01–06 siguen pendientes de aceptación. Tras revisión humana, comprobar configuración, permisos efectivos, recuperación de correo, persistencia y salida en Android con cuentas de desarrollo. Faltan textos legales definitivos, quechua validado, TalkBack, teléfono físico y prueba de integración. Documentar el apoyo de IA para el Anexo C.
+
 ## Plantilla para copiar
 
 - Fecha, integrante y rama:

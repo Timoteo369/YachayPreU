@@ -33,10 +33,7 @@ class Campo extends ConsumerWidget {
     this.controlador,
     this.ultimo = false,
     this.alEnviar,
-  }) : assert(
-         (tipo == TipoCampo.claveNueva || tipo == TipoCampo.confirmacion) ==
-             (controlador != null),
-       );
+  }) : assert(tipo != TipoCampo.confirmacion || controlador != null);
   final TipoCampo tipo;
   final TextEditingController? controlador;
   final bool ultimo;
@@ -90,7 +87,8 @@ class Campo extends ConsumerWidget {
         Semantics(
           label: etiqueta,
           child: TextFormField(
-            controller: tipo == TipoCampo.claveNueva ? controlador : null,
+            controller: tipo == TipoCampo.confirmacion ? null : controlador,
+            maxLength: tipo == TipoCampo.alias ? 80 : null,
             keyboardType: tipo == TipoCampo.correo
                 ? TextInputType.emailAddress
                 : esClave
@@ -108,6 +106,7 @@ class Campo extends ConsumerWidget {
             validator: (valor) => validar(valor)?.mensaje(t),
             decoration: InputDecoration(
               hintText: pista,
+              counterText: '',
               suffixIcon: esClave
                   ? IconButton(
                       tooltip: esConfirmacion

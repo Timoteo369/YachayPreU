@@ -53,3 +53,9 @@ app.*.map.json
 
 # Localizaciones generadas por Flutter a partir de los ARB
 /lib/l10n/generado/
+/test/reglas/node_modules/
+# Configuración local de desarrollo FlutterFire y registros de emuladores
+/android/app/google-services.json
+/lib/firebase_options.dart
+/firestore-debug.log
+/firebase-debug.log
