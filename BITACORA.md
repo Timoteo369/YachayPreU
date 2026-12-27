@@ -51,6 +51,24 @@ El equipo resolvió los cuatro puntos abiertos en el cotejo anterior. El [plan](
 - **HU-05, HU-06 y HU-07** (tablas 11 y 13). Se conservan las historias P0 y las tareas PB-09 a PB-12 P1. Las dependencias determinan el orden de implementación. Las ocho historias siguen en el MVP.
 - **Acceso a fuentes.** Ambos originales estaban sin seguimiento. Se añadieron dos exclusiones exactas a `.gitignore` mientras se confirman permisos de redistribución. Se documentó [cómo solicitar copias privadas](PLAN_TRABAJO.md#acceso-a-los-originales-académicos). Las pruebas funcionales y la validación con usuarios siguen pendientes.
 
+## 2026-12-27 · Arquitectura base y acceso local · feature/arquitectura-base
+
+- Base comprobada con Git en `5184bec`. Se leyeron las directrices, el plan, la entrada anterior y las referencias de bienvenida, login, registro y recuperación. Se sustituyó el contador por YachayPreU y se actualizó la etiqueta de Android.
+- HU-01 parcial. Rutas nombradas `/`, `/login`, `/login/registro` y `/login/recuperar`. Se verificaron retornos y conservación del correo. Los envíos válidos explican el bloqueo por Firebase. No hay sesión, persistencia de credenciales, correos, backend ni consentimiento legal registrado.
+- Se usaron Riverpod para el router y la visibilidad de claves, go_router para navegación anidada y flutter_localizations e intl para catálogos ARB. Las reglas de validación son Dart puro. La capa de datos contiene los recursos lingüísticos locales. El repositorio de identidad queda para la fase Firebase.
+- Se aproximó la tipografía de los PNG con Roboto y pesos 400–700. El libro se dibujó en Flutter. Se añadieron controles para mostrar claves y consultar el estado del aviso de privacidad. Se revisaron cuatro renderizados temporales de widgets a 390 × 844. Se corrigió la tipografía de los botones. Se usaron los delegados de material_ui para traducir controles nativos al español. El catálogo quechua necesita traducción y revisión.
+- Entorno verificado con Flutter 3.50.1 y Dart 3.14.0. `flutter pub get` resolvió las dependencias, `dart format` procesó 11 archivos Dart de autoría propia y `flutter analyze` finalizó sin observaciones. `flutter test` aprobó 12 pruebas (3 unitarias y 9 de widgets). Se corrigió la liberación del recurso de semántica en la prueba de accesibilidad. Se comprobó navegación, errores, controles de 48 dp, visibilidad, respaldo de idioma y tamaño reducido con teclado simulado y texto al 200 %.
+- Control de cambios. `git diff --check` terminó con código 0. Se revisaron también los 12 archivos nuevos mediante `git diff --no-index --check` sin avisos de espacios.
+- Sin ejecución de Gradle, emulador ni teléfono físico en esta fase. Faltan TalkBack, revisión visual en Android, traducción validada, términos y privacidad definitivos, Firebase y pruebas de integración. Registrar en el Anexo C el apoyo de IA en código, pruebas y documentación.
+- Siguiente paso tras revisión humana. Ejecutar `flutter pub get`, `flutter analyze`, `flutter test` y validar los recorridos en un Android físico con datos sintéticos. Preparar Firebase de desarrollo para HU-01 y la protección de rutas por rol.
+
+## Contraste de la barra de estado · feature/arquitectura-base
+
+- **Verificación previa reportada por el equipo.** El APK debug se compiló correctamente en 29 segundos. La instalación y ejecución en el emulador Pixel_4 con Android API 35 fueron satisfactorias. El equipo revisó visualmente bienvenida, inicio de sesión, registro y recuperación, comprobó la navegación y confirmó los mensajes de autenticación pendiente.
+- **HU-01 · RNF-08.** Bienvenida conserva los iconos claros sobre verde. En `formulario_acceso.dart` se definieron iconos oscuros sobre fondo claro para inicio de sesión, registro y recuperación.
+- **Comprobación local posterior.** Se formateó el Dart modificado. `flutter analyze` terminó sin observaciones y `flutter test` aprobó las 12 pruebas.
+- **Siguiente comprobación.** Volver a abrir las cuatro vistas en Pixel_4 y comprobar el contraste de la barra al avanzar y regresar. Siguen pendientes HU-01, Firebase Authentication, las pruebas en Android físico y la traducción y validación del quechua.
+
 ## Plantilla para copiar
 
 - Fecha, integrante y rama:

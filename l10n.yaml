@@ -1,0 +1,9 @@
+arb-dir: lib/features/acceso/datos/l10n
+template-arb-file: app_es.arb
+output-localization-file: textos.dart
+output-class: Textos
+output-dir: lib/l10n/generado
+nullable-getter: false
+untranslated-messages-file: lib/l10n/generado/traducciones_pendientes.json
+# El generador del SDK todavía emite los delegados globales antiguos.
+header: "// ignore_for_file: deprecated_member_use"

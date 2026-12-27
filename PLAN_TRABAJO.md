@@ -1,6 +1,6 @@
 # Plan de trabajo · YachayPreU
 
-Trabajo Integrador de Desarrollo de Software II · 2026-II. La base Flutter para Android está inicializada. Todas las historias y entregas siguientes están pendientes. Las prioridades indican el orden de trabajo propuesto y cualquier integrante puede continuar una historia.
+Trabajo Integrador de Desarrollo de Software II · 2026-II. La primera fase de acceso tiene cuatro vistas con validación local. Todas las historias y entregas mantienen criterios pendientes. Las prioridades indican el orden de trabajo propuesto y cualquier integrante puede continuar una historia.
 
 ## Fuentes y alcance de E2
 
@@ -58,6 +58,24 @@ En preparación, iniciar también los trabajos técnicos de sincronización, seg
 | E4 · tutor y entrega | Alta | Con autenticación y Cloud Functions disponibles, completar HU-07. Desplegar el backend, validar el conjunto, firmar el APK y reunir entregables y evidencias. |
 | E5 | Alta | Sobre la versión validada de E4, ensayar la demostración y la defensa individual. |
 | Publicación y monetización | Posterior | Validar distribución, privacidad y seguridad antes del lanzamiento. Incorporar compras en una evolución independiente del MVP. |
+
+## Fase 1 · Arquitectura y acceso local
+
+**Evidencia reportada por el equipo en Pixel_4, Android API 35.** El APK debug se compiló correctamente en 29 segundos, se instaló y se ejecutó en el emulador. Se verificaron visualmente bienvenida, inicio de sesión, registro y recuperación. También se comprobaron la navegación y los mensajes de autenticación pendiente.
+
+**RNF-08.** Se mantuvieron los iconos claros de la barra de estado en bienvenida y se configuraron iconos oscuros en los tres formularios. Falta repetir la comprobación visual tras el ajuste, incluido el retorno a bienvenida. Siguen pendientes HU-01, la integración de Firebase Authentication, la validación en Android físico y las traducciones al quechua (RF-16, RNF-09).
+
+**Estado parcial de HU-01.** Están disponibles bienvenida, inicio de sesión, registro y recuperación con [cuatro rutas nombradas](README.md#estado-actual). Las pruebas verifican la interfaz local. La aceptación de HU-01 requiere conectar Firebase Authentication, comprobar los permisos y ejecutar los casos del producto.
+
+| Referencia | Evidencia local en esta fase | Pendiente para aceptar |
+| --- | --- | --- |
+| RF-01 y RF-02 · CA-01 a CA-05 | `test/validacion_test.dart` y `test/widget_test.dart` cubren campos obligatorios, correo, mínimo de ocho caracteres en registro, confirmación, retorno y aviso de operación pendiente. | Ejecutar CP-F01–F03 sobre cuentas de prueba, validar recuperación sin enumeración, cerrar sesión y denegar acceso privado. |
+| RF-03 y RF-18 · CA-06 | El registro valida la casilla y muestra una explicación del aviso pendiente. | Publicar textos legales aprobados, ofrecer acceso desde cuenta y verificar roles y permisos en el servidor. |
+| RNF-02 y RNF-03 | Material 3, Riverpod, validadores independientes y cuatro rutas con go_router. | Integrar la capa remota y verificar al menos seis pantallas y el recorrido completo. |
+| RNF-08 y RNF-10 | Pruebas de controles táctiles y etiquetas, errores locales, texto al 200 % y teclado simulado a 320 × 480. | Verificar contraste, TalkBack, foco y teclado real en Android. Cubrir carga, fallos y reintentos cuando exista el servicio. |
+| RF-16 y RNF-09 | ARB de español y catálogo quechua pendiente. Se verificó el respaldo en español para quechua y un idioma desconocido. | Validar las traducciones y los controles del sistema antes de habilitar el cambio de idioma. |
+
+La suite aprobó 3 pruebas unitarias y 9 de widgets. RNF-11 aún requiere una prueba de integración. Las pruebas locales no acreditan la ejecución de CP-F01–F03 contra un backend.
 
 ## Matriz de trazabilidad
 
