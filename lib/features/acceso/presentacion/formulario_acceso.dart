@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,40 +7,62 @@ import '../../../app/ruta.dart';
 import '../../../app/tema.dart';
 import '../../../l10n/generado/textos.dart';
 import '../dominio/validacion.dart';
+import '../dominio/usuario.dart';
 import 'campo.dart';
+import 'sesion.dart';
 
 enum _Modo { login, registro, recuperar }
 
-class FormularioAcceso extends StatefulWidget {
+class FormularioAcceso extends ConsumerStatefulWidget {
   const FormularioAcceso.login({super.key}) : _modo = _Modo.login;
   const FormularioAcceso.registro({super.key}) : _modo = _Modo.registro;
   const FormularioAcceso.recuperar({super.key}) : _modo = _Modo.recuperar;
   final _Modo _modo;
 
   @override
-  State<FormularioAcceso> createState() => _FormularioAccesoState();
+  ConsumerState<FormularioAcceso> createState() => _FormularioAccesoState();
 }
 
-class _FormularioAccesoState extends State<FormularioAcceso> {
+class _FormularioAccesoState extends ConsumerState<FormularioAcceso> {
   final _formulario = GlobalKey<FormState>();
   final _clave = TextEditingController();
   final _resultado = GlobalKey();
   bool _revisado = false;
-  bool _pendiente = false;
+  final _alias = TextEditingController();
+  final _correo = TextEditingController();
+  Fallo? _error;
+  bool _enviado = false;
 
   @override
   void dispose() {
     _clave.dispose();
+    _alias.dispose();
+    _correo.dispose();
     super.dispose();
   }
 
-  void _validar() {
+  Future<void> _validar() async {
+    if (ref.read(operacionesProvider)) return;
     FocusScope.of(context).unfocus();
     final errores = _formulario.currentState!.validateGranularly();
     setState(() {
       _revisado = true;
-      _pendiente = errores.isEmpty;
+      _error = null;
+      _enviado = false;
     });
+    if (errores.isEmpty) {
+      final op = ref.read(operacionesProvider.notifier);
+      final fallo = await switch (widget._modo) {
+        _Modo.login => op.ingresar(_correo.text, _clave.text),
+        _Modo.registro => op.registrar(_correo.text, _clave.text, _alias.text),
+        _Modo.recuperar => op.recuperar(_correo.text),
+      };
+      if (!mounted) return;
+      setState(() {
+        _error = fallo;
+        _enviado = fallo == null && widget._modo == _Modo.recuperar;
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final destino = errores.isEmpty
@@ -76,11 +99,22 @@ class _FormularioAccesoState extends State<FormularioAcceso> {
                       ? AutovalidateMode.onUserInteraction
                       : AutovalidateMode.disabled,
                   onChanged: () {
-                    if (_pendiente) setState(() => _pendiente = false);
+                    if (_enviado || _error != null) {
+                      setState(() {
+                        _enviado = false;
+                        _error = null;
+                      });
+                    }
                   },
                   child: AutofillGroup(
                     onDisposeAction: AutofillContextAction.cancel,
-                    child: _contenido(context),
+                    child: PopScope(
+                      canPop: !ref.watch(operacionesProvider),
+                      child: AbsorbPointer(
+                        absorbing: ref.watch(operacionesProvider),
+                        child: _contenido(context),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -93,25 +127,21 @@ class _FormularioAccesoState extends State<FormularioAcceso> {
 
   Widget _contenido(BuildContext context) {
     final t = Textos.of(context);
-    final (titulo, subtitulo, accion, mensaje) = switch (widget._modo) {
-      _Modo.login => (
-        t.tituloLogin,
-        t.subtituloLogin,
-        t.entrar,
-        t.loginPendiente,
-      ),
-      _Modo.registro => (
-        t.crear,
-        t.subtituloRegistro,
-        t.registrar,
-        t.registroPendiente,
-      ),
-      _Modo.recuperar => (
-        t.recuperar,
-        t.subtituloRecuperar,
-        t.enviar,
-        t.recuperacionPendiente,
-      ),
+    final (titulo, subtitulo, accion) = switch (widget._modo) {
+      _Modo.login => (t.tituloLogin, t.subtituloLogin, t.entrar),
+      _Modo.registro => (t.crear, t.subtituloRegistro, t.registrar),
+      _Modo.recuperar => (t.recuperar, t.subtituloRecuperar, t.enviar),
+    };
+    final ocupado = ref.watch(operacionesProvider);
+    final mensaje = switch (_error) {
+      Fallo.red => t.red,
+      Fallo.credenciales => t.credenciales,
+      Fallo.registro => t.errorRegistro,
+      Fallo.clave => t.errorClave,
+      Fallo.limite => t.limite,
+      Fallo.perfil => t.errorPerfil,
+      Fallo.general => t.errorGeneral,
+      null => _enviado ? t.enviado : null,
     };
     final registro = widget._modo == _Modo.registro;
     final login = widget._modo == _Modo.login;
@@ -132,13 +162,23 @@ class _FormularioAccesoState extends State<FormularioAcceso> {
                 const SizedBox(height: 28),
               ],
               if (registro) ...[
-                const Campo(TipoCampo.alias),
+                Campo(TipoCampo.alias, controlador: _alias),
                 const SizedBox(height: 14),
               ],
-              Campo(TipoCampo.correo, ultimo: recuperar, alEnviar: _validar),
+              Campo(
+                TipoCampo.correo,
+                controlador: _correo,
+                ultimo: recuperar,
+                alEnviar: _validar,
+              ),
               if (login) ...[
                 const SizedBox(height: 14),
-                Campo(TipoCampo.claveLogin, ultimo: true, alEnviar: _validar),
+                Campo(
+                  TipoCampo.claveLogin,
+                  controlador: _clave,
+                  ultimo: true,
+                  alEnviar: _validar,
+                ),
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -155,17 +195,21 @@ class _FormularioAccesoState extends State<FormularioAcceso> {
                 const _Consentimiento(),
               ],
               SizedBox(height: recuperar ? 40 : 30),
-              FilledButton(onPressed: _validar, child: Text(accion)),
-              if (!_pendiente)
+              FilledButton(
+                onPressed: ocupado ? null : _validar,
+                child: Text(accion),
+              ),
+              if (ocupado) const LinearProgressIndicator(),
+              if (mensaje == null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    t.soloLocal,
+                    t.prueba,
                     textAlign: TextAlign.center,
                     style: estilos.bodySmall,
                   ),
                 ),
-              if (_pendiente) ...[
+              if (mensaje != null) ...[
                 const SizedBox(height: 14),
                 Semantics(
                   key: _resultado,

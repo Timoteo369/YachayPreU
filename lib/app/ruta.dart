@@ -1,1 +1,10 @@
-enum Ruta { bienvenida, login, registro, recuperar }
+enum Ruta {
+  bienvenida,
+  login,
+  registro,
+  recuperar,
+  espera,
+  inicio,
+  admin,
+  perfil,
+}

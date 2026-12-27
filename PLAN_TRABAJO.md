@@ -59,11 +59,25 @@ En preparación, iniciar también los trabajos técnicos de sincronización, seg
 | E5 | Alta | Sobre la versión validada de E4, ensayar la demostración y la defensa individual. |
 | Publicación y monetización | Posterior | Validar distribución, privacidad y seguridad antes del lanzamiento. Incorporar compras en una evolución independiente del MVP. |
 
-## Fase 1 · Arquitectura y acceso local
+## Fase 2 · Firebase y perfiles
+
+**HU-01 y E3 parciales.** Esta fase actualiza el estado histórico de acceso local. Hay repositorios Firebase y protección de rutas con Riverpod y GoRouter. La aplicación conserva la identidad mediante el SDK y requiere verificación remota del perfil antes del ingreso. Las pruebas Flutter sustituyen los repositorios. Las reglas se probaron en Firestore local. Faltan pruebas con servicios reales y Android.
+
+| Criterio y alcance | Comprobación local | Evidencia pendiente |
+| --- | --- | --- |
+| HU-01/CA-01 · RF-01, RF-03 · CP-F01, UT-01–02 | Registro válido e inválido, doble envío, fallo parcial y recuperación sin recrear la cuenta. Reglas de creación de estudiante. | Comprobar en desarrollo la cuenta, el UID, el rol y el reingreso tras interrupción. |
+| HU-01/CA-02 y CA-03 · RF-01, RF-03 · CP-F02 | Acceso válido, credenciales incorrectas, fallo de red, restauración, perfil inválido y rutas por rol. | Reiniciar en Android con ambos roles, comprobar cambios de rol y denegación al estudiante. |
+| HU-01/CA-04 · RF-02 · CP-F03 | Solicitud al repositorio y mensaje neutro. | Validar correo real de desarrollo, enlace, cambio de clave y respuesta equivalente ante dirección desconocida. |
+| HU-01/CA-05 · RF-01 | Salida desde perfil, pérdida de sesión y bloqueo de ruta privada directa. | Verificar retorno, reinicio y cambio de cuenta en Android físico. |
+| HU-01/CA-06 · RF-03, RF-18 · SEG-01–02 | Aviso provisional en perfil y reglas locales contra lecturas cruzadas y elevación de rol. | Aprobar los textos legales y verificar las reglas efectivas tras despliegue autorizado. SEG-01 sobre flashcards continúa pendiente. |
+
+RNF-02–05, RNF-08–11 y RF-16 requieren revisión de integración, privacidad, navegación, accesibilidad y traducción al quechua. Se aprobaron 23 pruebas Flutter y cinco casos de reglas. El panel de HU-08 es una entrada básica. Faltan los dos CRUD y la demostración física de E3. El registro público requiere aprobación de términos y aviso de privacidad, mecanismo legal de aceptación y gestión de datos, restricciones de cliente, revisión de configuración y pruebas con cuentas sintéticas.
+
+## Fase 1 · Arquitectura y acceso local (antecedente)
 
 **Evidencia reportada por el equipo en Pixel_4, Android API 35.** El APK debug se compiló correctamente en 29 segundos, se instaló y se ejecutó en el emulador. Se verificaron visualmente bienvenida, inicio de sesión, registro y recuperación. También se comprobaron la navegación y los mensajes de autenticación pendiente.
 
-**RNF-08.** Se mantuvieron los iconos claros de la barra de estado en bienvenida y se configuraron iconos oscuros en los tres formularios. Falta repetir la comprobación visual tras el ajuste, incluido el retorno a bienvenida. Siguen pendientes HU-01, la integración de Firebase Authentication, la validación en Android físico y las traducciones al quechua (RF-16, RNF-09).
+**RNF-08.** Se mantuvieron los iconos claros de la barra de estado en bienvenida y se configuraron iconos oscuros en los tres formularios. Falta repetir la comprobación visual tras el ajuste, incluido el retorno a bienvenida. En esta fase quedaban pendientes HU-01, la integración de Firebase Authentication, la validación en Android físico y las traducciones al quechua (RF-16, RNF-09).
 
 **Estado parcial de HU-01.** Están disponibles bienvenida, inicio de sesión, registro y recuperación con [cuatro rutas nombradas](README.md#estado-actual). Las pruebas verifican la interfaz local. La aceptación de HU-01 requiere conectar Firebase Authentication, comprobar los permisos y ejecutar los casos del producto.
 
