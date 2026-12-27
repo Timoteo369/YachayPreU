@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Originales académicos locales hasta confirmar permisos de redistribución
+/docs/academico/Consigna_Trabajo_Integrador_DSII_2026-II.pdf
+/docs/academico/Propuesta_Tecnica_E2_YachayPreU.docx

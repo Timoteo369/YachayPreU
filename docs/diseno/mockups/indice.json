@@ -1,0 +1,182 @@
+{
+  "proyecto": "YachayPreU",
+  "proposito": "Referencias de diseño UX/UI para implementar componentes Flutter; no son pantallas ejecutables.",
+  "total": 24,
+  "imagenes": [
+    {
+      "archivo": "admin.png",
+      "titulo": "Panel administrador",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "admin_editor.png",
+      "titulo": "Nuevo recurso educativo",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "bienvenida.png",
+      "titulo": "Pantalla de bienvenida",
+      "estado": "actualizado",
+      "ancho_px": 852,
+      "alto_px": 1846
+    },
+    {
+      "archivo": "consumo_ia.png",
+      "titulo": "Consumo y cuota de IA",
+      "estado": "nuevo",
+      "ancho_px": 852,
+      "alto_px": 1846
+    },
+    {
+      "archivo": "cursos.png",
+      "titulo": "Cursos y materias",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "detalle_recurso.png",
+      "titulo": "Detalle del tema y recursos educativos",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "favoritos.png",
+      "titulo": "Materiales favoritos",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "ia_error.png",
+      "titulo": "Error de conexión con tutor IA",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "inicio.png",
+      "titulo": "Inicio del estudiante",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "login.png",
+      "titulo": "Inicio de sesión",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "nueva_tarjeta.png",
+      "titulo": "Nueva flashcard",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "perfil.png",
+      "titulo": "Perfil del estudiante",
+      "estado": "actualizado",
+      "ancho_px": 853,
+      "alto_px": 1844
+    },
+    {
+      "archivo": "practica.png",
+      "titulo": "Práctica de recuerdo activo",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "premium.png",
+      "titulo": "Comparación de planes Free y Premium",
+      "estado": "nuevo",
+      "ancho_px": 852,
+      "alto_px": 1846
+    },
+    {
+      "archivo": "progreso.png",
+      "titulo": "Seguimiento del progreso",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "recuperar.png",
+      "titulo": "Recuperar contraseña",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "registro.png",
+      "titulo": "Crear cuenta",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "resultado_practica.png",
+      "titulo": "Resultado del repaso",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "sin_conexion.png",
+      "titulo": "Modo sin conexión",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "sin_resultados.png",
+      "titulo": "Búsqueda sin resultados",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "suscripcion.png",
+      "titulo": "Gestión de suscripción",
+      "estado": "nuevo",
+      "ancho_px": 852,
+      "alto_px": 1846
+    },
+    {
+      "archivo": "tarjetas.png",
+      "titulo": "Mis flashcards",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "temas.png",
+      "titulo": "Temas del curso",
+      "estado": "original conservado",
+      "ancho_px": 390,
+      "alto_px": 844
+    },
+    {
+      "archivo": "tutor_ia.png",
+      "titulo": "Tutor IA: conversación y consulta de cuota",
+      "estado": "actualizado",
+      "ancho_px": 852,
+      "alto_px": 1846
+    }
+  ],
+  "premium": {
+    "precios": "Por definir",
+    "cuotas": "Por definir",
+    "pagos_reales": "Fuera del MVP académico",
+    "barra_consumo": "Ilustrativa, no es una métrica real"
+  },
+  "nota": "Las 18 pantallas originales conservadas mantienen 390 × 844 px; las seis actualizadas o nuevas tienen mayor resolución y la misma orientación. El nombre del tutor es Yachay IA."
+}
